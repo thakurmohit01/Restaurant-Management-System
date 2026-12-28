@@ -168,10 +168,20 @@ function stopCleanup() {
 }
 
 function cookieOptions() {
+  const secure = process.env.HTTPS === "1";
+  const requestedSameSite = (process.env.COOKIE_SAMESITE || "lax")
+    .trim()
+    .toLowerCase();
+  const sameSite =
+    requestedSameSite === "none" && secure
+      ? "none"
+      : requestedSameSite === "strict"
+        ? "strict"
+        : "lax";
   return {
     httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.HTTPS === "1",
+    sameSite,
+    secure,
   };
 }
 

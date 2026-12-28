@@ -108,7 +108,7 @@ router.get("/staff/qr/:n", async (req, res) => {
   check(Number.isInteger(n) && n >= 1 && n <= tableCount);
   const baseUrl = (
     process.env.BASE_URL ||
-    getAllowedOrigins()[0] ||
+    getAllowedOrigins().find((origin) => !origin.includes("*")) ||
     req.protocol + "://" + req.get("host")
   ).replace(/\/$/, "");
   const isDownload = req.query.download === "1";

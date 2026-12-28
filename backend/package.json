@@ -12,6 +12,7 @@
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
     "@supabase/supabase-js": "^2.99.0",
+    "cors": "^2.8.6",
     "express": "^5.3.0",
     "pdfkit": "^0.21.0",
     "qrcode": "^1.5.4"

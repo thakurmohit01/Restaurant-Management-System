@@ -57,7 +57,7 @@ A full-stack restaurant website, **QR table-ordering system**, **live reception 
 | Layer | Technologies |
 | :--- | :--- |
 | **Frontend** | React 19, Vite 6, Modular CSS, `React.lazy` + `IntersectionObserver`, Web Audio API |
-| **Backend** | Node.js 24, Express 5, PDFKit, QRCode, Server-Sent Events (SSE) |
+| **Backend** | Node.js 24, Express 5, `cors`, PDFKit, QRCode, Server-Sent Events (SSE) |
 | **Database** | Supabase PostgreSQL (`@supabase/supabase-js` via `SECURITY DEFINER` RPCs) or local embedded PGlite |
 | **Monorepo** | Root npm workspaces (`frontend/`, `backend/`) + unified dev launcher (`scripts/dev.mjs`) |
 
@@ -174,9 +174,10 @@ This starts:
 | `SUPABASE_SECRET_KEY` | Cloud | — | Supabase Secret / `service_role` key (server-only) |
 | `PORT` | No | `3220` | Backend HTTP port |
 | `HOST` | No | `127.0.0.1` | Backend bind address |
-| `FRONTEND_ORIGIN` | Prod | — | Comma-separated allowed CORS origins (no trailing slash) |
+| `FRONTEND_ORIGIN` | Prod | Local Vite | Comma-separated allowed CORS origins (supports wildcards like `https://*.vercel.app`) |
 | `BASE_URL` | Prod | — | Public frontend origin embedded in Table QR links |
 | `HTTPS` | Prod | `0` | Set to `1` behind HTTPS so cookies get the `Secure` flag |
+| `COOKIE_SAMESITE` | Prod | `lax` | Set to `none` (with `HTTPS=1`) when frontend & backend are on different sites |
 | `TRUST_PROXY` | Prod | — | Set to `1` behind a reverse proxy for accurate client IP & protocol |
 | `DATA_DIR` | No | `backend/data` | Override directory for local DB and archived PDF reports |
 
