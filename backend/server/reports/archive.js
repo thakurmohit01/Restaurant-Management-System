@@ -1,4 +1,5 @@
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const { all } = require("../db/visits");
 const { now } = require("../lib/visits");
@@ -7,9 +8,18 @@ const { getReportsDir } = require("../lib/paths");
 const renderReport = require("./report");
 
 function ensureReportsDir() {
-  const dir = getReportsDir();
-  fs.mkdirSync(dir, { recursive: true });
-  return dir;
+  const primary = getReportsDir();
+  try {
+    fs.mkdirSync(primary, { recursive: true });
+    return primary;
+  } catch (err) {
+    if (!["EACCES", "EPERM", "EROFS", "ENOENT"].includes(err?.code)) {
+      throw err;
+    }
+    const fallback = path.join(os.tmpdir(), "kesari-reports");
+    fs.mkdirSync(fallback, { recursive: true });
+    return fallback;
+  }
 }
 
 async function archive(firstMonth) {
@@ -40,11 +50,24 @@ async function archive(firstMonth) {
 async function download(req, res) {
   const { m } = req.params;
   check(/^\d{4}-(0[1-9]|1[012])$/.test(m) && m <= now().slice(0, 7));
-  const dir = ensureReportsDir();
-  const file = path.join(dir, m + ".pdf");
-  if (fs.existsSync(file)) return res.download(file);
-  res.attachment(m + ".pdf");
-  await renderReport(m, await all(), res);
+
+  for (const dir of [
+    getReportsDir(),
+    path.join(os.tmpdir(), "kesari-reports"),
+  ]) {
+    const file = path.join(dir, m + ".pdf");
+    try {
+      if (fs.existsSync(file)) return res.download(file);
+    } catch {
+      // Ignore unreadable report directory and generate PDF on the fly.
+    }
+  }
+
+  const pdfBuffer = await renderReport.toBuffer(m, await all());
+  res
+    .attachment(m + ".pdf")
+    .type("application/pdf")
+    .send(pdfBuffer);
 }
 
 function schedule(firstMonth) {

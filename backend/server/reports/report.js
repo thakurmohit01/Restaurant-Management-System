@@ -1,13 +1,16 @@
 const PDF = require("pdfkit");
+const { PassThrough } = require("node:stream");
 const { finished } = require("node:stream/promises");
 const restaurant = require("../../config/restaurant");
 
-module.exports = async function renderReport(month, visits, out) {
+async function renderReport(month, visits, out) {
   const doc = new PDF({ size: "A4", margin: 40 });
   const done = finished(out);
   doc.pipe(out);
 
-  const rows = visits.filter((v) => v.end?.startsWith(month)).reverse();
+  const rows = visits
+    .filter((v) => typeof v.end === "string" && v.end.startsWith(month))
+    .reverse();
   const sum = (list, method) =>
     list.reduce(
       (acc, v) =>
@@ -113,4 +116,16 @@ module.exports = async function renderReport(month, visits, out) {
 
   doc.end();
   await done;
-};
+}
+
+async function renderReportBuffer(month, visits) {
+  const out = new PassThrough();
+  const chunks = [];
+  out.on("data", (chunk) => chunks.push(chunk));
+  await renderReport(month, visits, out);
+  return Buffer.concat(chunks);
+}
+
+renderReport.toBuffer = renderReportBuffer;
+
+module.exports = renderReport;
