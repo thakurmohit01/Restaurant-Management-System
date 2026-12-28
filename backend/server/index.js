@@ -20,9 +20,13 @@ init(initialMonth)
   .then((firstMonth) => {
     const stopArchive = schedule(firstMonth);
     const port = Number(process.env.PORT) || 3220;
-    const host = process.env.HOST || "127.0.0.1";
+    const host =
+      process.env.HOST ||
+      (process.env.RENDER === "true" || process.env.NODE_ENV === "production"
+        ? "0.0.0.0"
+        : "127.0.0.1");
     const server = app.listen(port, host, () => {
-      console.log("Ready");
+      console.log(`Ready on http://${host}:${port}`);
       loadPublicConfig().catch(() => {});
     });
 

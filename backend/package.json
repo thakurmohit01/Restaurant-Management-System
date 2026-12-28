@@ -6,8 +6,12 @@
   "main": "server/index.js",
   "scripts": {
     "dev": "node server/index.js",
+    "build": "node -e \"console.log('Backend ready')\"",
     "start": "node server/index.js",
     "preview": "node server/preview.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
