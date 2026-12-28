@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { DishPhoto } from "./DishPhoto";
 import { Details } from "./DishOptions";
 import { VegDot } from "../common/VegDot";
 import { money } from "../../utils/format";
+import { groupMenuDishes } from "../../utils/menuGroups";
 
 export function Menu({
   cfg,
@@ -15,16 +16,39 @@ export function Menu({
 }) {
   const [filter, setFilter] = useState("All");
   const [diet, setDiet] = useState("all");
-  const categories = ["All", ...new Set(cfg.menu.map((m) => m[0]))];
-  const visibleItems = cfg.menu
-    .map((row, index) => ({ row, index }))
-    .filter(({ row }) => {
-      const [category, , , , veg] = row;
-      if (filter !== "All" && category !== filter) return false;
-      if (diet === "veg" && !veg) return false;
-      if (diet === "nonveg" && veg) return false;
-      return true;
-    });
+  const [selectedSizes, setSelectedSizes] = useState({});
+
+  const dishes = useMemo(() => groupMenuDishes(cfg.menu), [cfg.menu]);
+  const categories = useMemo(
+    () => ["All", ...new Set(dishes.map((d) => d.category))],
+    [dishes],
+  );
+  const visibleDishes = dishes.filter((dish) => {
+    if (filter !== "All" && dish.category !== filter) return false;
+    if (diet === "veg" && !dish.veg) return false;
+    if (diet === "nonveg" && dish.veg) return false;
+    return true;
+  });
+
+  function selectSize(dish, nextPos) {
+    const prevPos = selectedSizes[dish.key] ?? 0;
+    const prevVariant = dish.variants[prevPos] || dish.variants[0];
+    const nextVariant = dish.variants[nextPos] || dish.variants[0];
+    setSelectedSizes((prev) => ({ ...prev, [dish.key]: nextPos }));
+
+    // Carry over taste preference when switching sizes before adding to cart.
+    if (
+      cart &&
+      chooseTaste &&
+      choices &&
+      !cart[prevVariant.index] &&
+      !cart[nextVariant.index] &&
+      choices[prevVariant.index] &&
+      nextVariant.details.choices?.includes(choices[prevVariant.index])
+    ) {
+      chooseTaste(nextVariant.index, choices[prevVariant.index]);
+    }
+  }
 
   return (
     <section id="menu" className={inContainer ? "container" : undefined}>
@@ -79,7 +103,7 @@ export function Menu({
         </div>
       </div>
       <div className={compact ? "dishes dishes-compact" : "dishes"}>
-        {visibleItems.length === 0 ? (
+        {visibleDishes.length === 0 ? (
           <div className="menu-empty">
             <p>
               {cfg.menu.length === 0
@@ -100,49 +124,98 @@ export function Menu({
             )}
           </div>
         ) : (
-          visibleItems.map(
-            ({
-              row: [category, name, description, price, veg, _spice, details],
-              index: i,
-            }) => (
-              <article key={i}>
+          visibleDishes.map((dish) => {
+            const rawPos = selectedSizes[dish.key] ?? 0;
+            const activePos = rawPos < dish.variants.length ? rawPos : 0;
+            const active = dish.variants[activePos];
+            const hasSizes = dish.variants.length > 1;
+            const i = active.index;
+            const price = active.price;
+            const details = active.details;
+            const otherSizesInCart =
+              cart && hasSizes
+                ? dish.variants.filter(
+                    (v, pos) => pos !== activePos && cart[v.index] > 0,
+                  )
+                : [];
+
+            return (
+              <article key={dish.key}>
                 <div>
                   {compact ? (
                     <div className="dish-compact-head">
-                      <VegDot veg={veg} />
-                      <h3>{name}</h3>
+                      <VegDot veg={dish.veg} />
+                      <h3>{dish.name}</h3>
                     </div>
                   ) : (
                     <>
                       <div className="dish-meta-row">
-                        <VegDot veg={veg} />
-                        <small className={veg ? "green" : ""}>
-                          {veg ? "Veg" : "Non-veg"} · {category}
+                        <VegDot veg={dish.veg} />
+                        <small className={dish.veg ? "green" : ""}>
+                          {dish.veg ? "Veg" : "Non-veg"} · {dish.category}
                         </small>
                       </div>
-                      <DishPhoto name={name} photo={details?.photo} />
-                      <h3>{name}</h3>
+                      <DishPhoto name={dish.name} photo={details?.photo} />
+                      <h3>{dish.name}</h3>
                     </>
                   )}
-                  <p>{description}</p>
-                  {cart && details.choices.length > 0 ? (
-                    <label className="spice-choice">
-                      {details.type === "spice" ? "Spice level" : "Sweetness"}
-                      <select
-                        aria-label={
-                          (details.type === "spice"
-                            ? "Spice level for "
-                            : "Sweetness for ") + name
-                        }
-                        value={choices[i]}
-                        onChange={(e) => chooseTaste(i, e.target.value)}
-                      >
-                        {details.choices.map((level) => (
-                          <option key={level}>{level}</option>
-                        ))}
-                      </select>
-                    </label>
-                  ) : null}
+                  <p>{dish.description}</p>
+                  {(hasSizes || (cart && details.choices?.length > 0)) && (
+                    <div
+                      className={
+                        compact
+                          ? "dish-selectors dish-selectors-compact"
+                          : "dish-selectors"
+                      }
+                    >
+                      {hasSizes && (
+                        <label className="spice-choice">
+                          Size
+                          <select
+                            aria-label={"Size for " + dish.name}
+                            value={activePos}
+                            onChange={(e) =>
+                              selectSize(dish, Number(e.target.value))
+                            }
+                          >
+                            {dish.variants.map((variant, pos) => (
+                              <option key={variant.index} value={pos}>
+                                {variant.sizeLabel || "Regular"}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      )}
+                      {cart && details.choices?.length > 0 ? (
+                        <label className="spice-choice">
+                          {details.type === "spice"
+                            ? "Spice level"
+                            : "Sweetness"}
+                          <select
+                            aria-label={
+                              (details.type === "spice"
+                                ? "Spice level for "
+                                : "Sweetness for ") + dish.name
+                            }
+                            value={choices[i]}
+                            onChange={(e) => chooseTaste(i, e.target.value)}
+                          >
+                            {details.choices.map((level) => (
+                              <option key={level}>{level}</option>
+                            ))}
+                          </select>
+                        </label>
+                      ) : null}
+                    </div>
+                  )}
+                  {otherSizesInCart.length > 0 && (
+                    <p className="dish-other-cart">
+                      Also in cart:{" "}
+                      {otherSizesInCart
+                        .map((v) => `${cart[v.index]} × ${v.sizeLabel}`)
+                        .join(", ")}
+                    </p>
+                  )}
                   {!compact && <Details details={details} />}
                 </div>
                 <div className="price">
@@ -171,8 +244,8 @@ export function Menu({
                     ))}
                 </div>
               </article>
-            ),
-          )
+            );
+          })
         )}
       </div>
     </section>

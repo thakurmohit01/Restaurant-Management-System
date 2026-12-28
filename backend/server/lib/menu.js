@@ -83,42 +83,55 @@ async function publicMenu() {
   const { menu, revision } = await getMenu();
   return {
     revision,
-    menu: menu.flatMap(([category, name, desc, price, veg, spice, details]) => {
-      const { allergy, base, sizes, offer, discount, taste, photo, hidden } =
-        validateDetails(details);
-      if (hidden) return [];
-      const type =
-        taste !== "auto"
-          ? taste
-          : /\b(tea|chai|coffee|latte|espresso|cappuccino)\b/i.test(name)
-            ? "drink"
-            : /\b(sweets?|desserts?|lassi|shake|milkshake|jamun|kheer|halwa|juice|cake|ice cream)\b/i.test(
-                  category + " " + name,
-                )
-              ? "sweet"
-              : "spice";
-      const choices = {
-        spice: ["Normal", "Not spicy", "Mild", "Medium", "Hot", "Extra hot"],
-        sweet: ["Normal", "Extra Sweet"],
-        drink: ["Normal", "Extra Sweet", "Without Sugar"],
-        none: [],
-      }[type];
-      return [[base, price], ...sizes].map(([label, original]) => {
-        const cost = Math.max(
-          1,
-          Math.round((original * (100 - discount)) / 100),
-        );
-        return [
-          category,
-          label ? name + " (" + label + ")" : name,
-          desc,
-          cost,
-          veg,
-          spice || "",
-          { allergy, offer, discount, original, type, choices, photo },
-        ];
-      });
-    }),
+    menu: menu.flatMap(
+      ([category, name, desc, price, veg, spice, details], dishIndex) => {
+        const { allergy, base, sizes, offer, discount, taste, photo, hidden } =
+          validateDetails(details);
+        if (hidden) return [];
+        const type =
+          taste !== "auto"
+            ? taste
+            : /\b(tea|chai|coffee|latte|espresso|cappuccino)\b/i.test(name)
+              ? "drink"
+              : /\b(sweets?|desserts?|lassi|shake|milkshake|jamun|kheer|halwa|juice|cake|ice cream)\b/i.test(
+                    category + " " + name,
+                  )
+                ? "sweet"
+                : "spice";
+        const choices = {
+          spice: ["Normal", "Not spicy", "Mild", "Medium", "Hot", "Extra hot"],
+          sweet: ["Normal", "Extra Sweet"],
+          drink: ["Normal", "Extra Sweet", "Without Sugar"],
+          none: [],
+        }[type];
+        return [[base, price], ...sizes].map(([label, original]) => {
+          const cost = Math.max(
+            1,
+            Math.round((original * (100 - discount)) / 100),
+          );
+          return [
+            category,
+            label ? name + " (" + label + ")" : name,
+            desc,
+            cost,
+            veg,
+            spice || "",
+            {
+              allergy,
+              offer,
+              discount,
+              original,
+              type,
+              choices,
+              photo,
+              dishKey: dishIndex,
+              dishName: name,
+              sizeLabel: label,
+            },
+          ];
+        });
+      },
+    ),
   };
 }
 

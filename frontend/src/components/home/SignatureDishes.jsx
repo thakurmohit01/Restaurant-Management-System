@@ -3,10 +3,11 @@ import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { DishPhoto } from "../menu/DishPhoto";
 import { VegDot } from "../common/VegDot";
 import { money } from "../../utils/format";
+import { groupMenuDishes } from "../../utils/menuGroups";
 
 export function SignatureDishes({ cfg }) {
   const reveal = useScrollReveal();
-  const featured = cfg.menu.slice(0, 4);
+  const featured = groupMenuDishes(cfg.menu).slice(0, 4);
   if (!featured.length) return null;
 
   return (
@@ -24,29 +25,35 @@ export function SignatureDishes({ cfg }) {
         </p>
       </div>
       <div className="signature-grid">
-        {featured.map(
-          ([category, name, desc, price, veg, _spice, details], i) => (
-            <div className="signature-card" key={name + i}>
+        {featured.map((dish, i) => {
+          const base = dish.variants[0];
+          const minPrice = Math.min(...dish.variants.map((v) => v.price));
+          return (
+            <div className="signature-card" key={dish.key}>
               <div className="signature-media">
-                <DishPhoto name={name} photo={details?.photo} />
+                <DishPhoto name={dish.name} photo={base.details?.photo} />
                 <span className="signature-ribbon">
-                  {SITE_SHOWCASE.signatureBadges[i] || category}
+                  {SITE_SHOWCASE.signatureBadges[i] || dish.category}
                 </span>
               </div>
               <div className="signature-body">
                 <div className="signature-title-row">
-                  <h3>{name}</h3>
-                  <VegDot veg={veg} />
+                  <h3>{dish.name}</h3>
+                  <VegDot veg={dish.veg} />
                 </div>
-                <p>{desc}</p>
+                <p>{dish.description}</p>
                 <div className="signature-footer">
-                  <small>{category}</small>
-                  <span>{money(price)}</span>
+                  <small>{dish.category}</small>
+                  <span>
+                    {dish.variants.length > 1
+                      ? `From ${money(minPrice)}`
+                      : money(base.price)}
+                  </span>
                 </div>
               </div>
             </div>
-          ),
-        )}
+          );
+        })}
       </div>
     </section>
   );

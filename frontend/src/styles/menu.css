@@ -157,6 +157,42 @@
   color: var(--maroon);
 }
 
+.dish-selectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 8px;
+}
+
+.dish-selectors .spice-choice {
+  margin-top: 0;
+  flex: 0 1 175px;
+  min-width: 135px;
+}
+
+.dish-selectors-compact {
+  margin-top: 10px;
+}
+
+.dish-selectors-compact .spice-choice {
+  flex: 0 1 150px;
+  min-width: 120px;
+}
+
+.dish-selectors-compact .spice-choice select {
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.dish-other-cart {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--maroon);
+  margin: 6px 0 2px;
+}
+
 .spice-choice {
   display: block;
   font-size: 13px;
@@ -266,6 +302,9 @@
     margin-right: 0;
   }
 
+  .dish-selectors .spice-choice {
+    flex: 1 1 130px;
+  }
   .spice-choice select {
     max-width: 100%;
   }
