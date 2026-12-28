@@ -30,7 +30,7 @@ function requestSeat(req, res, table) {
     requests.set(table, entry);
     receptionEvents.changed();
     res.cookie(name, entry.owner, cookieOptions());
-  } else if (entry.owner !== req.cookies[name] || entry.ownerIp !== req.ip) {
+  } else if (entry.owner !== req.cookies[name]) {
     return res.json({ status: "taken" });
   }
   res.json({ status: "pending" });

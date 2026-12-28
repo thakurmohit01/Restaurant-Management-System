@@ -29,13 +29,7 @@ router.post("/guest/:action", async (req, res) => {
   }
 
   const sid = req.cookies["guest" + table];
-  if (currentVisit.owner === sid && !currentVisit.ownerIp) {
-    // Preserve an existing session from before IP locking was introduced.
-    currentVisit.ownerIp = req.ip;
-    await save(currentVisit);
-  }
-
-  if (currentVisit.owner !== sid || currentVisit.ownerIp !== req.ip) {
+  if (!sid || currentVisit.owner !== sid) {
     check(action === "state");
     return res.json({ status: "taken" });
   }

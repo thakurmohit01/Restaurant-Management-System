@@ -22,7 +22,9 @@ router.get("/health", (_req, res) => {
 });
 
 router.get("/config", async (_req, res) => {
-  res.json(await loadPublicConfig());
+  res
+    .set("Cache-Control", "public, max-age=30, stale-while-revalidate=300")
+    .json(await loadPublicConfig());
 });
 
 router.get("/photos/:id", async (req, res) => {

@@ -16,6 +16,8 @@ if (trustProxy) {
   else if (trustProxy === "false") app.set("trust proxy", false);
   else if (/^\d+$/.test(trustProxy)) app.set("trust proxy", Number(trustProxy));
   else app.set("trust proxy", trustProxy);
+} else if (process.env.RENDER === "true") {
+  app.set("trust proxy", true);
 }
 
 app.use(

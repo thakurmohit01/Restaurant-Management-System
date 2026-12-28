@@ -42,11 +42,12 @@ router.use("/staff", requireStaff);
 router.get("/staff/events", receptionEvents.subscribe);
 
 router.get("/staff/data", async (_req, res) => {
+  const [tables, visits] = await Promise.all([getTableCount(), all()]);
   res.json({
-    tables: await getTableCount(),
+    tables,
     pending: waiting(),
     today: now().slice(0, 10),
-    visits: (await all()).map(clean),
+    visits: visits.map(clean),
   });
 });
 

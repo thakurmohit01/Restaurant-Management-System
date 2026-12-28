@@ -11,9 +11,10 @@ export function Hero({ cfg }) {
       <section className="zaika-hero" aria-label="Welcome">
         {/* REPLACE IMAGE with restaurant photography as desired */}
         <img
-          src="/feast.png"
+          src="/feast.webp"
           alt="Signature butter chicken, charred garlic naan, and saffron rice spread"
           className="zaika-hero-bg"
+          fetchPriority="high"
         />
         <div className="zaika-hero-overlay" aria-hidden="true" />
         <div className="zaika-hero-content">

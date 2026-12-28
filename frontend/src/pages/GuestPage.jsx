@@ -80,8 +80,8 @@ export function GuestPage({
               </>
             ) : status === "taken" ? (
               <>
-                <h2>Table in use</h2>Ordering is locked to the first browser and
-                its network address.
+                <h2>Table in use</h2>Ordering is locked to the first browser for
+                this table.
               </>
             ) : (
               <>

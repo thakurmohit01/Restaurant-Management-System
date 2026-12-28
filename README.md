@@ -75,7 +75,7 @@ resturant-management-system/
 │   ├── vite.config.js                # /api dev/preview proxy & strict CSP preview headers
 │   ├── index.html                    # SPA shell with zero-flash cream surface
 │   ├── .env.example                  # VITE_API_URL & API_PROXY_TARGET
-│   ├── public/                       # Static assets (feast.png, dishes.png)
+│   ├── public/                       # Static WebP assets (feast.webp, dishes.webp)
 │   └── src/
 │       ├── main.jsx                  # Entry point & lazy AdminPage split
 │       ├── App.jsx                   # Routing (/, /reception, /t/:n), SSE & config hydration

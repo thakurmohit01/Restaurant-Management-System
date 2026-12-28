@@ -10,7 +10,11 @@ import { HomePage } from "./pages/HomePage";
 import { Brand } from "./components/common/Brand";
 import { LoadingScreen } from "./components/common/LoadingScreen";
 import { api, createStaffEvents } from "./api/client";
-import { readCachedConfig, writeCachedConfig } from "./utils/configStorage";
+import {
+  DEFAULT_HOME_CONFIG,
+  readCachedConfig,
+  writeCachedConfig,
+} from "./utils/configStorage";
 
 const GuestPage = lazy(() =>
   import("./pages/GuestPage").then((m) => ({ default: m.GuestPage })),
@@ -27,7 +31,9 @@ const rawTable = isTableRoute ? path.slice(3) : "";
 const table = /^\d+$/.test(rawTable) ? Number(rawTable) : NaN;
 
 export function App() {
-  const [cfg, setCfg] = useState(() => (isHome ? readCachedConfig() : null));
+  const [cfg, setCfg] = useState(() =>
+    isHome ? readCachedConfig() || DEFAULT_HOME_CONFIG : null,
+  );
   const [configError, setConfigError] = useState("");
   const [data, setData] = useState(undefined);
   const [message, notify] = useState("");
@@ -83,15 +89,17 @@ export function App() {
     loadConfig();
   }, [loadConfig]);
 
+  const isPendingGuest = isTableRoute && data?.status === "pending";
+
   useEffect(() => {
     if (!shouldPoll || data === null) return;
     const poll = () => {
       if (!sending.current) refresh().catch((e) => notify(e.message));
     };
     if (data === undefined) poll();
-    const timer = setInterval(poll, 3000);
+    const timer = setInterval(poll, isPendingGuest ? 1500 : 3000);
     return () => clearInterval(timer);
-  }, [shouldPoll, data === null]);
+  }, [shouldPoll, data === null, isPendingGuest]);
 
   useEffect(() => {
     if (!message) return;

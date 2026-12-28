@@ -37,7 +37,7 @@ export const SITE_SHOWCASE = {
       caption:
         "Charred garlic naan, butter chicken, and saffron pulao fresh from our kitchen.",
       type: "img",
-      src: "/feast.png",
+      src: "/feast.webp",
     },
     {
       id: "tikka",
