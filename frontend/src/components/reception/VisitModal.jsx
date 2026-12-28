@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Dialog } from "../common/Dialog";
+import { ThemedSelect } from "../common/ThemedSelect";
 import { Bill } from "../menu/Bill";
 import { money } from "../../utils/format";
 
@@ -7,6 +8,7 @@ export const PAYMENT_METHODS = ["Cash", "UPI", "Other"];
 
 export function VisitModal({ v, close, send, message, busy }) {
   const [mode, setMode] = useState("");
+  const [method, setMethod] = useState("");
   const pay = mode === "pay";
 
   function action(name, extra = {}) {
@@ -42,12 +44,15 @@ export function VisitModal({ v, close, send, message, busy }) {
                 <strong data-testid="payment-total">{money(v.total)}</strong>
               </p>
               <p>Confirm only after collecting payment.</p>
-              <select name="method" required defaultValue="">
-                <option value="">Payment method</option>
-                {PAYMENT_METHODS.map((m) => (
-                  <option key={m}>{m}</option>
-                ))}
-              </select>
+              <ThemedSelect
+                name="method"
+                required
+                ariaLabel="Payment method"
+                placeholder="Payment method"
+                value={method}
+                options={PAYMENT_METHODS}
+                onChange={(val) => setMethod(val)}
+              />
             </>
           ) : (
             <p>End this visit without recording payment?</p>

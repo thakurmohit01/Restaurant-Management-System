@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Dialog } from "../common/Dialog";
+import { ThemedSelect } from "../common/ThemedSelect";
 import { DishOptions } from "../menu/DishOptions";
 import { PhotoEditor } from "../menu/DishPhoto";
 
@@ -26,6 +27,7 @@ export function DishEditorModal({
   const [newCategory, setNewCategory] = useState(
     initialCategory === NEW_CATEGORY ? item[0] : "",
   );
+  const [diet, setDiet] = useState(item[4] ? "veg" : "nonveg");
   const isAddingCategory = selectedCategory === NEW_CATEGORY;
   const resolvedCategory = isAddingCategory
     ? newCategory.trim()
@@ -39,23 +41,22 @@ export function DishEditorModal({
           Dish name
           <input name="dish" required maxLength={100} defaultValue={item[1]} />
         </label>
-        <label>
-          Category
-          <select
+        <div className="editor-field">
+          <label htmlFor="dish-category-select">Category</label>
+          <ThemedSelect
+            id="dish-category-select"
             name="categorySelect"
             required
+            ariaLabel="Category"
+            placeholder="Choose category"
             value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-          >
-            <option value="">Choose category</option>
-            {categories.map((c) => (
-              <option value={c} key={c}>
-                {c}
-              </option>
-            ))}
-            <option value={NEW_CATEGORY}>+ Add new category</option>
-          </select>
-        </label>
+            options={[
+              ...categories.map((c) => ({ value: c, label: c })),
+              { value: NEW_CATEGORY, label: "+ Add new category" },
+            ]}
+            onChange={(val) => setSelectedCategory(val)}
+          />
+        </div>
         {isAddingCategory && (
           <label>
             New category name
@@ -86,13 +87,20 @@ export function DishEditorModal({
             defaultValue={item[3]}
           />
         </label>
-        <label>
-          Diet
-          <select name="diet" defaultValue={item[4] ? "veg" : "nonveg"}>
-            <option value="veg">Vegetarian</option>
-            <option value="nonveg">Non-vegetarian</option>
-          </select>
-        </label>
+        <div className="editor-field">
+          <label htmlFor="dish-diet-select">Diet</label>
+          <ThemedSelect
+            id="dish-diet-select"
+            name="diet"
+            ariaLabel="Diet"
+            value={diet}
+            options={[
+              { value: "veg", label: "Vegetarian" },
+              { value: "nonveg", label: "Non-vegetarian" },
+            ]}
+            onChange={(val) => setDiet(val)}
+          />
+        </div>
         <label className="checkbox-row">
           <input
             type="checkbox"

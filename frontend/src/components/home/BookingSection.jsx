@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  SCRIPT_URL,
   SITE_SHOWCASE,
+  SCRIPT_URL,
   WHATSAPP_NUMBER,
 } from "../../data/siteShowcase";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { ThemedSelect } from "../common/ThemedSelect";
 import {
   buildWhatsAppBookingUrl,
   formatFriendlyDate,
@@ -344,29 +345,23 @@ export function BookingSection({ cfg }) {
 
                 <div className="booking-field">
                   <label htmlFor="booking-time">Time Slot *</label>
-                  <select
+                  <ThemedSelect
                     id="booking-time"
-                    ref={timeRef}
-                    required
+                    triggerRef={timeRef}
+                    ariaLabel="Time Slot"
+                    ariaInvalid={Boolean(errors.time)}
+                    ariaDescribedBy={errors.time ? "err-time" : undefined}
                     value={time}
-                    aria-invalid={Boolean(errors.time)}
-                    aria-describedby={errors.time ? "err-time" : undefined}
-                    onChange={(e) => setTime(e.target.value)}
-                  >
-                    {!slotsWithState.some((s) => !s.disabled) && (
-                      <option value="">No remaining slots today</option>
-                    )}
-                    {slotsWithState.map((slot) => (
-                      <option
-                        key={slot.value}
-                        value={slot.value}
-                        disabled={slot.disabled}
-                      >
-                        {slot.label}
-                        {slot.disabled ? " — Passed" : ""}
-                      </option>
-                    ))}
-                  </select>
+                    placeholder="No remaining slots today"
+                    options={slotsWithState.map((slot) => ({
+                      value: slot.value,
+                      label: slot.disabled
+                        ? `${slot.label} — Passed`
+                        : slot.label,
+                      disabled: slot.disabled,
+                    }))}
+                    onChange={(val) => setTime(val)}
+                  />
                   {errors.time && (
                     <p id="err-time" role="alert" className="field-error">
                       {errors.time}
@@ -407,17 +402,13 @@ export function BookingSection({ cfg }) {
 
                 <div className="booking-field">
                   <label htmlFor="booking-occasion">Occasion (Optional)</label>
-                  <select
+                  <ThemedSelect
                     id="booking-occasion"
+                    ariaLabel="Occasion"
                     value={occasion}
-                    onChange={(e) => setOccasion(e.target.value)}
-                  >
-                    {SITE_SHOWCASE.occasions.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
+                    options={SITE_SHOWCASE.occasions}
+                    onChange={(val) => setOccasion(val)}
+                  />
                 </div>
 
                 <div className="booking-field full">

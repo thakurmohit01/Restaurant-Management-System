@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { DishPhoto } from "./DishPhoto";
 import { Details } from "./DishOptions";
 import { VegDot } from "../common/VegDot";
+import { ThemedSelect } from "../common/ThemedSelect";
 import { money } from "../../utils/format";
 import { groupMenuDishes } from "../../utils/menuGroups";
 
@@ -160,51 +161,42 @@ export function Menu({
                     </>
                   )}
                   <p>{dish.description}</p>
-                  {(hasSizes || (cart && details.choices?.length > 0)) && (
-                    <div
-                      className={
-                        compact
-                          ? "dish-selectors dish-selectors-compact"
-                          : "dish-selectors"
-                      }
-                    >
-                      {hasSizes && (
-                        <label className="spice-choice">
-                          Size
-                          <select
-                            aria-label={"Size for " + dish.name}
-                            value={activePos}
-                            onChange={(e) =>
-                              selectSize(dish, Number(e.target.value))
-                            }
-                          >
-                            {dish.variants.map((variant, pos) => (
-                              <option key={variant.index} value={pos}>
-                                {variant.sizeLabel || "Regular"}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
+                  {((!compact && hasSizes) ||
+                    (cart && details.choices?.length > 0)) && (
+                    <div className="dish-selectors">
+                      {!compact && hasSizes && (
+                        <div className="spice-choice">
+                          <span>Size</span>
+                          <ThemedSelect
+                            ariaLabel={"Size for " + dish.name}
+                            value={String(activePos)}
+                            options={dish.variants.map((variant, pos) => ({
+                              value: String(pos),
+                              label: variant.sizeLabel || "Regular",
+                              meta: money(variant.price),
+                            }))}
+                            onChange={(val) => selectSize(dish, Number(val))}
+                          />
+                        </div>
                       )}
                       {cart && details.choices?.length > 0 ? (
-                        <label className="spice-choice">
-                          {details.type === "spice"
-                            ? "Spice level"
-                            : "Sweetness"}
-                          <select
-                            aria-label={
+                        <div className="spice-choice">
+                          <span>
+                            {details.type === "spice"
+                              ? "Spice level"
+                              : "Sweetness"}
+                          </span>
+                          <ThemedSelect
+                            ariaLabel={
                               (details.type === "spice"
                                 ? "Spice level for "
                                 : "Sweetness for ") + dish.name
                             }
                             value={choices[i]}
-                            onChange={(e) => chooseTaste(i, e.target.value)}
-                          >
-                            {details.choices.map((level) => (
-                              <option key={level}>{level}</option>
-                            ))}
-                          </select>
-                        </label>
+                            options={details.choices}
+                            onChange={(val) => chooseTaste(i, val)}
+                          />
+                        </div>
                       ) : null}
                     </div>
                   )}

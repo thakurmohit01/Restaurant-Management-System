@@ -50,7 +50,13 @@
   box-shadow: var(--dhaba-shadow-hover);
 }
 
-.dishes article > div:first-child {
+.dishes article:has(.themed-select.is-open) {
+  position: relative;
+  z-index: 25;
+  transform: none;
+}
+
+.dishes article>div:first-child {
   min-width: 0;
   overflow-wrap: anywhere;
   flex: 1;
@@ -170,20 +176,9 @@
   min-width: 135px;
 }
 
-.dish-selectors-compact {
-  margin-top: 10px;
-}
-
-.dish-selectors-compact .spice-choice {
-  flex: 0 1 150px;
-  min-width: 120px;
-}
-
-.dish-selectors-compact .spice-choice select {
-  min-height: 36px;
-  padding: 6px 10px;
-  font-size: 13px;
-  margin: 4px 0 0;
+.dish-selectors .themed-select {
+  margin: 4px 0 4px;
+  max-width: 195px;
 }
 
 .dish-other-cart {
@@ -293,6 +288,7 @@
     align-items: baseline;
     gap: 8px;
   }
+
   .dishes:not(.dishes-compact) .price button {
     margin: 0;
   }
@@ -305,6 +301,8 @@
   .dish-selectors .spice-choice {
     flex: 1 1 130px;
   }
+
+  .dish-selectors .themed-select,
   .spice-choice select {
     max-width: 100%;
   }
