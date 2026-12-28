@@ -1,9 +1,25 @@
 import { useState } from "react";
-import { apiUrl } from "../../api/client";
+import { downloadFile } from "../../api/client";
 
 export function ReportsTab({ today }) {
   const max = today.slice(0, 7);
   const [month, setMonth] = useState(max);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleDownload() {
+    if (!month || month > max || busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      await downloadFile("staff/pdf/" + month, `${month}.pdf`);
+    } catch (e) {
+      setError(e.message || "Could not download PDF.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <>
       <p>
@@ -15,13 +31,17 @@ export function ReportsTab({ today }) {
         type="month"
         max={max}
         value={month}
-        onChange={(e) => setMonth(e.target.value)}
+        onChange={(e) => {
+          setMonth(e.target.value);
+          setError("");
+        }}
       />
       {month && month <= max && (
-        <a className="button" href={apiUrl("staff/pdf/" + month)}>
-          Download monthly PDF
-        </a>
+        <button type="button" disabled={busy} onClick={handleDownload}>
+          {busy ? "Preparing PDF…" : "Download monthly PDF"}
+        </button>
       )}
+      {error && <p role="alert">{error}</p>}
     </>
   );
 }
