@@ -1,0 +1,163 @@
+.editor input,
+.editor textarea,
+.editor select {
+  display: block;
+  width: 100%;
+  margin: 4px 0 12px;
+}
+
+.editor textarea {
+  resize: vertical;
+  min-height: 82px;
+}
+
+.editor label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--maroon-dark);
+}
+
+.editor fieldset {
+  border: 1.5px solid var(--wood-light);
+  border-radius: 14px;
+  margin: 12px 0;
+  padding: 12px 14px;
+  min-width: 0;
+  background: var(--cream);
+}
+
+.editor legend {
+  font-weight: 700;
+  color: var(--maroon);
+  padding: 0 6px;
+}
+
+.portion {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.portion input {
+  padding: 9px 10px;
+}
+
+.editor .checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.editor .checkbox-row input[type="checkbox"] {
+  display: inline-block;
+  width: auto;
+  min-height: auto;
+  margin: 0;
+  accent-color: var(--maroon);
+}
+
+.hidden-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--cream-warm);
+  border: 1px solid var(--wood-light);
+  color: var(--wood-dark);
+  font-size: 10.5px;
+  letter-spacing: 0.8px;
+}
+
+.dish-hidden {
+  opacity: 0.62;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 0;
+}
+
+.admin-actions button {
+  margin: 0;
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+}
+
+.lockout-notice {
+  background: #fde4dc;
+  color: var(--maroon-dark);
+  border: 1.5px solid var(--maroon);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.tables-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 14px 0 28px;
+  border-left: 5px solid var(--turmeric);
+}
+
+.tables-bar p {
+  margin: 4px 0 0;
+}
+
+.tables-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tables-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tables-form input {
+  width: 84px;
+  margin: 0;
+  padding: 8px 10px;
+  min-height: 44px;
+}
+
+@media (max-width: 640px) {
+  .tables-bar {
+    gap: 12px;
+    margin: 12px 0 22px;
+  }
+  .tables-controls {
+    width: 100%;
+  }
+  .tables-controls > button {
+    flex: 1 1 130px;
+  }
+  .tables-form {
+    width: 100%;
+  }
+  .tables-form input {
+    flex: 1;
+    width: auto;
+  }
+  .admin-actions {
+    margin-top: 0;
+  }
+  .portion input {
+    min-width: 0;
+  }
+  .portion button {
+    min-width: 38px;
+    padding: 8px 10px;
+  }
+}

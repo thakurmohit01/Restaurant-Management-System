@@ -1,0 +1,281 @@
+.menu-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.menu-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  padding-bottom: 4px;
+  padding-top: 4px;
+  margin-bottom: 0;
+}
+
+.menu-tabs button {
+  flex-shrink: 0;
+}
+
+.diet-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.diet-filter button {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+}
+
+.dishes article {
+  background: var(--card);
+  border: 1.5px solid var(--wood-light);
+  border-radius: 20px;
+  padding: 24px;
+  gap: 20px;
+  align-items: flex-start;
+  box-shadow: var(--dhaba-shadow);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.dishes article:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--dhaba-shadow-hover);
+}
+
+.dishes article > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex: 1;
+}
+
+.dish-meta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.dishes-compact article {
+  padding: 18px 22px;
+  gap: 18px;
+  align-items: center;
+}
+
+.dish-compact-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dish-compact-head h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.dishes-compact article p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--maroon-dark);
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.price-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+.price button {
+  display: inline-flex;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.price-qty {
+  gap: 10px;
+}
+
+.price-qty-count {
+  min-width: 18px;
+  text-align: center;
+}
+
+.price del {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 13.5px;
+}
+
+.menu-empty {
+  grid-column: 1 / -1;
+  background: var(--card);
+  border: 1.5px dashed var(--wood-light);
+  border-radius: 18px;
+  padding: 28px;
+  text-align: center;
+}
+
+.spice {
+  display: inline-block;
+  background: var(--cream-warm);
+  color: var(--maroon);
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.dish-details {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.dish-details strong {
+  color: var(--maroon);
+}
+
+.spice-choice {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--maroon-dark);
+  margin-top: 8px;
+}
+
+.spice-choice select {
+  font-size: 13.5px;
+  margin: 4px 0 6px;
+  padding: 8px 12px;
+  min-height: 40px;
+  width: 100%;
+  max-width: 195px;
+}
+
+.dish-photo {
+  display: block;
+  width: clamp(104px, 14vw, 152px);
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--wood-light);
+}
+
+.sample {
+  background-image: url("/dishes.png");
+  background-size: 300% 300%;
+}
+
+.dish-0 {
+  background-position: 0 0;
+}
+
+.dish-1 {
+  background-position: 50% 0;
+}
+
+.dish-2 {
+  background-position: 100% 0;
+}
+
+.dish-3 {
+  background-position: 0 50%;
+}
+
+.dish-4 {
+  background-position: 50% 50%;
+}
+
+.dish-5 {
+  background-position: 100% 50%;
+}
+
+.dish-6 {
+  background-position: 0 100%;
+}
+
+.dish-7 {
+  background-position: 50% 100%;
+}
+
+.dish-8 {
+  background-position: 100% 100%;
+}
+
+@media (max-width: 560px) {
+  .dishes:not(.dishes-compact) article {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .dishes:not(.dishes-compact) .price {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    padding-top: 14px;
+    border-top: 1px dashed var(--wood-light);
+  }
+
+  .dishes:not(.dishes-compact) .price-value {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .dishes:not(.dishes-compact) .price-value {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .dishes:not(.dishes-compact) .price button {
+    margin: 0;
+  }
+
+  .dishes:not(.dishes-compact) .price del {
+    display: inline;
+    margin-right: 0;
+  }
+
+  .spice-choice select {
+    max-width: 100%;
+  }
+
+  .dishes-compact article {
+    padding: 16px 18px;
+    align-items: flex-start;
+  }
+
+  .dish-compact-head h3 {
+    font-size: 17.5px;
+  }
+}

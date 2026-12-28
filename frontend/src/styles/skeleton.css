@@ -1,0 +1,291 @@
+/* Warm Punjabi Dhaba skeleton placeholders */
+.skel {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(105deg, #efe1c6 25%, #fbf4e6 50%, #efe1c6 75%);
+  background-size: 240% 100%;
+  animation: kesari-shimmer 1.45s ease-in-out infinite;
+}
+
+.skel-pill {
+  border-radius: 999px;
+}
+
+.skel-hero {
+  background: linear-gradient(
+    105deg,
+    rgba(255, 246, 229, 0.12) 25%,
+    rgba(255, 246, 229, 0.24) 50%,
+    rgba(255, 246, 229, 0.12) 75%
+  );
+  background-size: 240% 100%;
+}
+
+@keyframes kesari-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -40% 0;
+  }
+}
+
+.skel-page {
+  min-height: 100vh;
+}
+
+.skel-nav-bar {
+  background: rgba(255, 246, 229, 0.94);
+  border-bottom: 1.5px solid var(--wood-light);
+}
+
+.skel-nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.skel-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.skel-hero-band {
+  background: linear-gradient(
+    115deg,
+    var(--charcoal) 0%,
+    var(--maroon-dark) 58%,
+    #3b2218 100%
+  );
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+}
+
+.skel-hero-inner {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 64px 5%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skel-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skel-banner {
+  height: 44px;
+  background: var(--maroon);
+  border-bottom: 2px solid var(--turmeric);
+}
+
+.skel-section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.skel-sig-card {
+  background: var(--card);
+  border: 1.5px solid var(--wood-light);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--dhaba-shadow);
+}
+
+.skel-sig-media {
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+}
+
+.skel-sig-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skel-strip {
+  padding: 14px 18px;
+  background: var(--cream-warm);
+  border: 1px solid var(--wood-light);
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.skel-dish-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--card);
+  border: 1.5px solid var(--wood-light);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--dhaba-shadow);
+}
+
+.skel-dish-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skel-dish-photo {
+  width: clamp(104px, 14vw, 144px);
+  aspect-ratio: 1;
+  border-radius: 16px;
+}
+
+.skel-dish-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.skel-floor-tile {
+  background: var(--card);
+  border: 2px solid var(--wood-light);
+  border-radius: 26px;
+  min-height: 184px;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.skel-tables-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 14px 0 28px;
+  padding: 22px 24px;
+  background: var(--card);
+  border: 1.5px solid var(--wood-light);
+  border-left: 5px solid var(--turmeric);
+  border-radius: 22px;
+  box-shadow: var(--dhaba-shadow);
+}
+
+.skel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skel-spacer-sm {
+  height: 12px;
+}
+
+.skel-spacer-md {
+  height: 22px;
+}
+
+.lazy-section-slot {
+  width: 100%;
+}
+
+.lazy-section-content {
+  animation: kesari-section-in 0.32s ease-out both;
+}
+
+@keyframes kesari-section-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.skel-compact-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: var(--card);
+  border: 1.5px solid var(--wood-light);
+  border-radius: 20px;
+  padding: 18px 22px;
+  box-shadow: var(--dhaba-shadow);
+}
+
+.skel-gallery-tile {
+  border: 1.5px solid var(--wood-light);
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--card);
+  box-shadow: var(--dhaba-shadow);
+}
+
+.skel-gallery-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+@media (max-width: 780px) {
+  .skel-nav-links {
+    display: none;
+  }
+  .skel-hero-band {
+    min-height: 360px;
+  }
+  .skel-hero-inner {
+    padding: 40px 4.5%;
+  }
+}
+
+@media (max-width: 560px) {
+  .skel-dish-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 18px;
+  }
+  .skel-dish-side {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px dashed var(--wood-light);
+  }
+  .skel-floor-tile {
+    min-height: 155px;
+    border-radius: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skel {
+    animation: none;
+  }
+}
