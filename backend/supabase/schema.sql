@@ -181,6 +181,7 @@ set search_path = kesari_private, pg_catalog
 as $$
   update kesari_private.settings
   set tables = p_tables
+  where singleton = true
   returning tables;
 $$;
 
